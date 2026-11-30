@@ -12,7 +12,7 @@ public enum AudioType
 }
 
 [System.Serializable]
-public struct AudioEvents
+public struct AudioEvents //A struct that gathers all important information aboout an audioEvent
 {
     public string eventName;
     public AudioType audioType;
@@ -20,7 +20,7 @@ public struct AudioEvents
 }
 
 [System.Serializable]
-public struct EventInstances
+public struct EventInstances //Saves important information about active event instances
 {
     public string eventName;
     public EventInstance eventInstance;
@@ -34,16 +34,15 @@ public class AudioManager : MonoBehaviour
     [HideInInspector] public string parameterName;
     [HideInInspector] public float parameterValue;
 
-    [HideInInspector] public int enemiesTargetingPlayer = 0;
+    private int enemiesTargetingPlayer = 0;
 
     private int activeEventAmount = 0;
-    [SerializeField] private AudioEvents[] audioEvents;
-    private List<EventInstances> activeEvents = new List<EventInstances>();
+    [SerializeField] private AudioEvents[] audioEvents; //An array of all available audio events
+    private List<EventInstances> activeEvents = new List<EventInstances>(); //A list where all active events are added to keep track of them
 
     public static AudioManager instance;
     
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Awake()
+    void Awake() //Makes sure the audio manager persists between scenes
     {
         if ((instance != null) && (instance != this))
         {
@@ -55,32 +54,32 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    public void Play()
+    public void Play() //Function that plays an event specified by either an AudioTrigger or the AudioSceneSettings
     {
         foreach (EventInstances activeEvent in activeEvents)
         {
             if (activeEvent.eventName == eventName)
             {
-                return;
+                return; //The function does nothing if the specified event is already active, to avoid duplicates
             }
         }
         
         foreach (AudioEvents audioEvent in audioEvents)
         {
-            if (audioEvent.eventName == eventName)
+            if (audioEvent.eventName == eventName) //Searches the audio events for a specified event and starts an event instance
             {
                 EventInstance eventInstance = RuntimeManager.CreateInstance(audioEvent.eventReference);
                 eventInstance.start();
-                if (audioEvent.audioType == AudioType.persistent)
-                {
+                if (audioEvent.audioType == AudioType.persistent) //If the event is persistent (music or ambience) it gets added to the list of active events
+                { 
                     var ei = new EventInstances();
                     ei.eventName = audioEvent.eventName;
                     ei.eventInstance = eventInstance;
-                    ei.eventIndex = activeEventAmount;
+                    ei.eventIndex = activeEventAmount; //This number is added to keep track of where in the list the event is
                     activeEvents.Add(ei);
                     activeEventAmount++;
                 }
-                else if (audioEvent.audioType == AudioType.oneshot)
+                else if (audioEvent.audioType == AudioType.oneshot) //Releases oneshot events to avoid build up of unnecessary events
                 {
                     eventInstance.release();
                 }
@@ -88,10 +87,10 @@ public class AudioManager : MonoBehaviour
         }
     }
 
-    public void Stop()
+    public void Stop() //Function that stops an event specified by either an AudioTrigger or the AudioSceneSettings
     {
-        foreach (EventInstances activeEvent in activeEvents)
-        {
+        foreach (EventInstances activeEvent in activeEvents)//Searches the active events for a specified event and stops the event instance
+        { 
             if (activeEvent.eventName == eventName)
             {
                 if (allowFadeOut)
@@ -102,16 +101,21 @@ public class AudioManager : MonoBehaviour
                 {
                     activeEvent.eventInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
                 }
-                activeEvent.eventInstance.release();
-                activeEventAmount--;
-                activeEvents.RemoveAt(activeEvent.eventIndex); ;
+                //The event also gets released and removed from the list of active events
+                activeEvent.eventInstance.release(); 
+                activeEventAmount--; 
+                activeEvents.RemoveAt(activeEvent.eventIndex); 
             }
         }
     }
 
-    public void SetParameter(string eventName,string parameterName, float value)
+    public void SetParameter(string eventName,string parameterName, float value) //Sets a parameter for an event specified by the AudioTrigger or AudioSceneSettings
     {
-        foreach (EventInstances activeEvent in activeEvents) 
+        if (eventName == "Global" || eventName == "global")
+        {
+            RuntimeManager.StudioSystem.setParameterByName(parameterName, value);
+        }
+        else foreach (EventInstances activeEvent in activeEvents) 
         {
             if (activeEvent.eventName == eventName)
             {

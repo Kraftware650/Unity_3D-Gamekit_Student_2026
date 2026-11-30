@@ -8,6 +8,7 @@ public class AudioSceneSettings : MonoBehaviour
 {
     [SerializeField] private GameObject audioManagerPrefab;
     [Header("These settings determine what happens on a scene load")]
+    [Header("Type 'Global' as an event name to change the value of a global parameter")]
     [SerializeField] AudioTriggerStruct[] audioSceneSettings;
     
     private static AudioManager audioManager;

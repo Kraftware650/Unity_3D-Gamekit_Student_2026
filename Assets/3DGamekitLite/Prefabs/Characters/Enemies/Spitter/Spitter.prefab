@@ -1986,6 +1986,7 @@ GameObject:
   - component: {fileID: 65583866204139870}
   - component: {fileID: 114262391854553980}
   - component: {fileID: 54840076793666620}
+  - component: {fileID: 5072045049771955379}
   m_Layer: 23
   m_Name: Spitter
   m_TagString: Untagged
@@ -2001,7 +2002,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1500461124768838}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.043139856, z: -0, w: 0.99906904}
+  m_LocalRotation: {x: 0, y: 0.04313983, z: 0, w: 0.9990691}
   m_LocalPosition: {x: 40.09, y: -2.99, z: 25.67}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -2049,7 +2050,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerScanner:
     heightOffset: 1
-    detectionRadius: 15
+    detectionRadius: 10
     detectionAngle: 360
     maxHeightDifference: 1
     viewBlockerLayerMask:
@@ -2119,6 +2120,18 @@ MonoBehaviour:
       - m_Target: {fileID: 114818483862689138}
         m_TargetAssemblyTypeName: Gamekit3D.SpitterBehaviour, Assembly-CSharp
         m_MethodName: DeathByAcid
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 5072045049771955379}
+        m_TargetAssemblyTypeName: AudioTrigger, Assembly-CSharp
+        m_MethodName: CombatExit
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2204,6 +2217,20 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &5072045049771955379
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1500461124768838}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 450b64eefac6c694189467d1110ddbed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioTrigger
+  singleUse: 0
+  audioTriggers: []
 --- !u!1 &1528829956455804
 GameObject:
   m_ObjectHideFlags: 0

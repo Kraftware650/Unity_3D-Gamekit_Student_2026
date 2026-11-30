@@ -47,6 +47,7 @@ namespace Gamekit3D
                 {
 
                     bool canSee = false;
+                    
 
                     Debug.DrawRay(eyePos, toPlayer, Color.blue);
                     Debug.DrawRay(eyePos, toPlayerTop, Color.blue);
@@ -58,10 +59,16 @@ namespace Gamekit3D
                         viewBlockerLayerMask, QueryTriggerInteraction.Ignore);
 
                     if (canSee)
+                    {
+                        AudioManager.instance.CombatEnter();
                         return PlayerController.instance;
+                    }
+                    
+                    AudioManager.instance.CombatExit();  
                 }
             }
-
+            
+            
             return null;
         }
 

@@ -18,10 +18,11 @@ public class AudioTrigger : MonoBehaviour
     [Tooltip("Destroys the trigger after use")]
     [SerializeField] private bool singleUse;
     [Header("...or by connecting it to a trigger and using the built in unityEvents below")]
+    [Header("Type 'Global' as an event name to change the value of a global parameter")]
     [SerializeField] AudioTriggerStruct[] audioTriggers;
     private static AudioManager audioManager;
 
-    private void Awake()
+    private void Start()
     {
         GameObject audioManagerGO = GameObject.FindWithTag("AudioManager");
         audioManager = audioManagerGO.GetComponent<AudioManager>();

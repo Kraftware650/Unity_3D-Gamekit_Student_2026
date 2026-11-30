@@ -46,14 +46,6 @@ namespace Gamekit3D
         protected EnemyController m_Controller;
         protected TargetDistributor.TargetFollower m_FollowerInstance = null;
         
-        private AudioManager audioManager;
-
-        private void Start()
-        {
-            GameObject audioManagerGO = GameObject.FindWithTag("AudioManager");
-            audioManager = audioManagerGO.GetComponent<AudioManager>();
-        }
-
         protected void OnEnable()
         {
             m_Controller = GetComponentInChildren<EnemyController>();
@@ -119,7 +111,7 @@ namespace Gamekit3D
                 //we just saw the player for the first time, pick an empty spot to target around them
                 if (target != null)
                 {
-                    audioManager.CombatEnter();
+                    //AudioManager.instance.CombatEnter();
                     m_Controller.animator.SetTrigger(hashSpotted);
                     m_Target = target;
                     TargetDistributor distributor = target.GetComponentInChildren<TargetDistributor>();
@@ -215,7 +207,7 @@ namespace Gamekit3D
                 m_FollowerInstance.distributor.UnregisterFollower(m_FollowerInstance);
             }
 
-            audioManager.CombatExit();
+            //AudioManager.instance.CombatExit();
             m_Target = null;
             StopPursuit();
             m_Controller.SetTarget(originalPosition);

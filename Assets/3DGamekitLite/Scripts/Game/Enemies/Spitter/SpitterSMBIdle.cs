@@ -11,15 +11,6 @@ namespace Gamekit3D
 
         protected float remainingToNextGrunt = 0.0f;
         
-        private AudioManager audioManager;
-
-        private void Start()
-        {
-            GameObject audioManagerGO = GameObject.FindWithTag("AudioManager");
-            audioManager = audioManagerGO.GetComponent<AudioManager>();
-        }
-
-
         public override void OnStateMachineEnter(Animator animator, int stateMachinePathHash)
         {
             if (minimumIdleGruntTime > maximumIdleGruntTime)
@@ -27,7 +18,6 @@ namespace Gamekit3D
 
             remainingToNextGrunt = Random.Range(minimumIdleGruntTime, maximumIdleGruntTime);
         }
-
 
         public override void OnSLStateNoTransitionUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
         {
@@ -46,7 +36,7 @@ namespace Gamekit3D
 
             if (m_MonoBehaviour.target != null)
             {
-                audioManager.CombatEnter();
+                //AudioManager.instance.CombatEnter();
                 m_MonoBehaviour.TriggerAttack();
             }
         }
