@@ -19,7 +19,7 @@ public class AudioTrigger : MonoBehaviour
     [SerializeField] private bool singleUse;
     [Header("...or by connecting it to a trigger and using the built in unityEvents below")]
     [SerializeField] AudioTriggerStruct[] audioTriggers;
-    private AudioManager audioManager;
+    private static AudioManager audioManager;
 
     private void Awake()
     {

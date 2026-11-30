@@ -7,8 +7,8 @@ using NUnit.Framework;
 
 public enum AudioType
 {
-    music,
-    sound
+    persistent,
+    oneshot
 }
 
 [System.Serializable]
@@ -24,6 +24,7 @@ public struct EventInstances
 {
     public string eventName;
     public EventInstance eventInstance;
+    public int eventIndex;
 }
 
 public class AudioManager : MonoBehaviour
@@ -34,14 +35,24 @@ public class AudioManager : MonoBehaviour
     [HideInInspector] public float parameterValue;
 
     [HideInInspector] public int enemiesTargetingPlayer = 0;
-    
+
+    private int activeEventAmount = 0;
     [SerializeField] private AudioEvents[] audioEvents;
     private List<EventInstances> activeEvents = new List<EventInstances>();
+
+    public static AudioManager instance;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
-        DontDestroyOnLoad(this.gameObject);
+        if ((instance != null) && (instance != this))
+        {
+            Destroy(gameObject);
+        } 
+        else if ((instance == null) && (instance = this))
+        {
+            DontDestroyOnLoad(gameObject);
+        }
     }
 
     public void Play()
@@ -60,15 +71,19 @@ public class AudioManager : MonoBehaviour
             {
                 EventInstance eventInstance = RuntimeManager.CreateInstance(audioEvent.eventReference);
                 eventInstance.start();
-                if (audioEvent.audioType == AudioType.sound)
+                if (audioEvent.audioType == AudioType.persistent)
+                {
+                    var ei = new EventInstances();
+                    ei.eventName = audioEvent.eventName;
+                    ei.eventInstance = eventInstance;
+                    ei.eventIndex = activeEventAmount;
+                    activeEvents.Add(ei);
+                    activeEventAmount++;
+                }
+                else if (audioEvent.audioType == AudioType.oneshot)
                 {
                     eventInstance.release();
                 }
-                var ei = new EventInstances();
-                ei.eventName = audioEvent.eventName;
-                ei.eventInstance = eventInstance;
-                activeEvents.Add(ei);
-                
             } 
         }
     }
@@ -88,6 +103,8 @@ public class AudioManager : MonoBehaviour
                     activeEvent.eventInstance.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
                 }
                 activeEvent.eventInstance.release();
+                activeEventAmount--;
+                activeEvents.RemoveAt(activeEvent.eventIndex); ;
             }
         }
     }
@@ -106,11 +123,7 @@ public class AudioManager : MonoBehaviour
     public void CombatEnter()
     {
         enemiesTargetingPlayer++;
-        foreach (EventInstances activeEvent in activeEvents)
-        {
-            activeEvent.eventInstance.setParameterByName("Combat", 1);
-            Debug.Log("Combat entered");
-        }
+        RuntimeManager.StudioSystem.setParameterByName("Combat", 1);
     }
 
     public void CombatExit()
@@ -118,11 +131,7 @@ public class AudioManager : MonoBehaviour
         enemiesTargetingPlayer--;
         if (enemiesTargetingPlayer < 1)
         {
-            foreach (EventInstances activeEvent in activeEvents)
-            {
-                activeEvent.eventInstance.setParameterByName("Combat", 0);
-                Debug.Log("Combat exited");
-            } 
+            RuntimeManager.StudioSystem.setParameterByName("Combat", 0);
         }
     }
     

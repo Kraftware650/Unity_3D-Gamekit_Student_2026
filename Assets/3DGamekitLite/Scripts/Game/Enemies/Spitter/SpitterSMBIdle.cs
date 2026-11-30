@@ -13,7 +13,7 @@ namespace Gamekit3D
         
         private AudioManager audioManager;
 
-        private void Awake()
+        private void Start()
         {
             GameObject audioManagerGO = GameObject.FindWithTag("AudioManager");
             audioManager = audioManagerGO.GetComponent<AudioManager>();
