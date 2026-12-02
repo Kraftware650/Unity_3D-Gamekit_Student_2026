@@ -48,7 +48,6 @@ MonoBehaviour:
   allowFadeOut: 0
   parameterName: 
   parameterValue: 0
-  enemiesTargetingPlayer: 0
   audioEvents:
   - eventName: Zone1
     audioType: 0
@@ -86,3 +85,4 @@ MonoBehaviour:
         Data3: 2105059475
         Data4: -931452304
       Path: event:/Game Over Stinger
+  combatBufferTime: 2

@@ -103,7 +103,7 @@ namespace Gamekit3D
 
         public void FindTarget()
         {
-            m_Target = playerScanner.Detect(transform);
+            m_Target = playerScanner.Detect(transform, true, "Boss");
         }
 
         public void StartPursuit()

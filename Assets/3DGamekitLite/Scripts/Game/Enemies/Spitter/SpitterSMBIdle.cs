@@ -36,7 +36,6 @@ namespace Gamekit3D
 
             if (m_MonoBehaviour.target != null)
             {
-                //AudioManager.instance.CombatEnter();
                 m_MonoBehaviour.TriggerAttack();
             }
         }

@@ -4,6 +4,7 @@ using UnityEngine;
 using FMODUnity;
 using FMOD.Studio;
 using NUnit.Framework;
+using System.Collections;
 
 public enum AudioType
 {
@@ -34,11 +35,12 @@ public class AudioManager : MonoBehaviour
     [HideInInspector] public string parameterName;
     [HideInInspector] public float parameterValue;
 
-    private int enemiesTargetingPlayer = 0;
-
-    private int activeEventAmount = 0;
     [SerializeField] private AudioEvents[] audioEvents; //An array of all available audio events
+    [Tooltip("The time it takes for the combat parameter to return to 0 after the player is no longer targeted by any enemies")]
+    [SerializeField] private float combatBufferTime = 2.0f; //The time it takes for the combat parameter to return to 0 after the player is no longer targeted by any enemies
     private List<EventInstances> activeEvents = new List<EventInstances>(); //A list where all active events are added to keep track of them
+    private int activeEventAmount = 0;
+    private int enemiesTargetingPlayer = 0; //Keeps track of how many enemies are currently targeting the player
 
     public static AudioManager instance;
     
@@ -127,16 +129,23 @@ public class AudioManager : MonoBehaviour
     public void CombatEnter()
     {
         enemiesTargetingPlayer++;
+        Debug.Log("Combat Enter, Enemies Targeting Player: " + enemiesTargetingPlayer);
         RuntimeManager.StudioSystem.setParameterByName("Combat", 1);
     }
 
     public void CombatExit()
     {
         enemiesTargetingPlayer--;
-        if (enemiesTargetingPlayer < 1)
+        Debug.Log("Combat Exit, Enemies Targeting Player: " + enemiesTargetingPlayer);
+        StartCoroutine(CombatBuffer());
+        if (enemiesTargetingPlayer <= 0)
         {
             RuntimeManager.StudioSystem.setParameterByName("Combat", 0);
         }
     }
     
+    private IEnumerator CombatBuffer()
+    {
+        yield return new WaitForSeconds(combatBufferTime);
+    }
 }

@@ -104,14 +104,13 @@ namespace Gamekit3D
         {
             
             //we ignore height difference if the target was already seen
-            PlayerController target = playerScanner.Detect(transform, m_Target == null);
+            PlayerController target = playerScanner.Detect(transform, m_Target == null, "Chomper");
 
             if (m_Target == null)
             {
                 //we just saw the player for the first time, pick an empty spot to target around them
                 if (target != null)
                 {
-                    //AudioManager.instance.CombatEnter();
                     m_Controller.animator.SetTrigger(hashSpotted);
                     m_Target = target;
                     TargetDistributor distributor = target.GetComponentInChildren<TargetDistributor>();
@@ -207,7 +206,11 @@ namespace Gamekit3D
                 m_FollowerInstance.distributor.UnregisterFollower(m_FollowerInstance);
             }
 
-            //AudioManager.instance.CombatExit();
+            if (playerScanner.playerInSight == true)
+            {
+                playerScanner.playerInSight = false;
+                AudioManager.instance.CombatExit();
+            }
             m_Target = null;
             StopPursuit();
             m_Controller.SetTarget(originalPosition);

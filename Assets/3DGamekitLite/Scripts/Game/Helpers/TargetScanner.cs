@@ -16,13 +16,14 @@ namespace Gamekit3D
         public float maxHeightDifference = 1.0f;
         public LayerMask viewBlockerLayerMask;
 
+        public bool playerInSight = false;
         /// <summary>
         /// Check if the player is visible according to that Scanner parameter.
         /// </summary>
         /// <param name="detector">The transform from which run the detection</param>
         /// /// <param name="useHeightDifference">If the computation should comapre the height difference to the maxHeightDifference value or ignore</param>
         /// <returns>The player controller if visible, null otherwise</returns>
-        public PlayerController Detect(Transform detector, bool useHeightDifference = true)
+        public PlayerController Detect(Transform detector, bool useHeightDifference = true, string enemyType = null)
         {
             //if either the player is not spwned or they are spawning, we do not target them
             if (PlayerController.instance == null || PlayerController.instance.respawning)
@@ -60,15 +61,27 @@ namespace Gamekit3D
 
                     if (canSee)
                     {
-                        AudioManager.instance.CombatEnter();
+                        if (!playerInSight && enemyType != "Boss") //Excludes the boss from ordinary combat music
+                        {
+                            AudioManager.instance.CombatEnter();
+                            playerInSight = true;
+                        }
                         return PlayerController.instance;
                     }
                     
-                    AudioManager.instance.CombatExit();  
+                    
                 }
             }
             
-            
+            if (playerInSight == true ) 
+            {
+                if (enemyType != "Chomper")//The combat music for the chomper is turned off in the chomper's WalkBalkToBase function, to account for it chasing the player after it's lost sight of them
+                {
+                    AudioManager.instance.CombatExit();
+                    playerInSight = false;
+                }
+            }
+
             return null;
         }
 
