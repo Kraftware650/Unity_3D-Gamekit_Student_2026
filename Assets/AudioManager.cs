@@ -33,7 +33,6 @@ public class AudioManager : MonoBehaviour
     [HideInInspector] public string eventName;
     [HideInInspector] public bool allowFadeOut;
     [HideInInspector] public string parameterName;
-    [HideInInspector] public float parameterValue;
 
     [SerializeField] private AudioEvents[] audioEvents; //An array of all available audio events
     [Tooltip("The time it takes for the combat parameter to return to 0 after the player is no longer targeted by any enemies")]

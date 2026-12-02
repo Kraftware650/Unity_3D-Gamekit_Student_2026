@@ -14,6 +14,8 @@ public struct AudioTriggerStruct
 }
 public class AudioTrigger : MonoBehaviour
 {
+    [Tooltip("Select the tag of the object you want to interact with this trigger")]
+    [SerializeField] string triggerObjectTag = "Player";
     [Header("The trigger can either be used in an existing unityEvent...")]
     [Tooltip("Destroys the trigger after use")]
     [SerializeField] private bool singleUse;
@@ -30,23 +32,30 @@ public class AudioTrigger : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        foreach (AudioTriggerStruct audioTrigger in audioTriggers)
+        if (other.CompareTag(triggerObjectTag))
         {
-            audioManager.eventName = audioTrigger.eventName;
-            audioManager.parameterName = audioTrigger.eventName;
-            audioTrigger.onTriggerEnter.Invoke();
+            foreach (AudioTriggerStruct audioTrigger in audioTriggers)
+            {
+                audioManager.eventName = audioTrigger.eventName;
+                audioManager.parameterName = audioTrigger.parameterName;
+                audioTrigger.onTriggerEnter.Invoke();
+            }
         }
+        
     }
 
     private void OnTriggerExit(Collider other)
     {
-        foreach (AudioTriggerStruct audioTrigger in audioTriggers)
+        if (other.CompareTag(triggerObjectTag))
         {
-            audioTrigger.onTriggerExit.Invoke();
-        }
-        if (singleUse)
-        {
-            Destroy(this);
+            foreach (AudioTriggerStruct audioTrigger in audioTriggers)
+            {
+                audioTrigger.onTriggerExit.Invoke();
+            }
+            if (singleUse)
+            {
+                Destroy(this);
+            }
         }
     }
     
@@ -69,8 +78,7 @@ public class AudioTrigger : MonoBehaviour
 
     public void SetParameterValue(float value)
     {
-        audioManager.parameterValue = value;
-        audioManager.SetParameter(audioManager.eventName, audioManager.parameterName, audioManager.parameterValue);
+        audioManager.SetParameter(audioManager.eventName, audioManager.parameterName, value);
     }
     
     public void CombatEnter()

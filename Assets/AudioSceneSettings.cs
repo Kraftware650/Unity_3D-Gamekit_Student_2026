@@ -25,7 +25,7 @@ public class AudioSceneSettings : MonoBehaviour
         foreach (AudioTriggerStruct audioTrigger in audioSceneSettings)
         {
             audioManager.eventName = audioTrigger.eventName;
-            audioManager.parameterName = audioTrigger.eventName;
+            audioManager.parameterName = audioTrigger.parameterName;
             audioTrigger.onTriggerEnter.Invoke();
         }
             
@@ -50,8 +50,7 @@ public class AudioSceneSettings : MonoBehaviour
 
     public void SetParameterValue(float value)
     {
-        audioManager.parameterValue = value;
-        audioManager.SetParameter(audioManager.eventName, audioManager.parameterName, audioManager.parameterValue);
+        audioManager.SetParameter(audioManager.eventName, audioManager.parameterName, value);
     }
     
     public void CombatEnter()

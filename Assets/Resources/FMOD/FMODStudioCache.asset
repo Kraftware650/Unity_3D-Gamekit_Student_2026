@@ -40,6 +40,7 @@ MonoBehaviour:
     Data4: -2038762248
   Banks:
   - {fileID: -4616638949593800799}
+  - {fileID: -3593839324088802969}
   IsStream: 1
   Is3D: 0
   IsOneShot: 1
@@ -102,6 +103,24 @@ MonoBehaviour:
   FileSizes:
   - Name: Desktop
     Value: 1074
+  Exists: 1
+--- !u!114 &-3593839324088802969
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Desktop/Master.bank
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorBankRef
+  Path: Assets/Resources/FMOD/Banks/Desktop/Desktop/Master.bank
+  Name: Desktop/Master
+  StudioPath: bank:/Master
+  lastModified: 639318157191733147
+  FileSizes: []
   Exists: 1
 --- !u!114 &-2341552383165106712
 MonoBehaviour:
@@ -184,6 +203,7 @@ MonoBehaviour:
   EditorBanks:
   - {fileID: -7954152140154766131}
   - {fileID: -4616638949593800799}
+  - {fileID: -3593839324088802969}
   EditorEvents:
   - {fileID: -6462827725591183796}
   - {fileID: 4714910628034548107}
@@ -193,10 +213,11 @@ MonoBehaviour:
   - {fileID: 8393487582814715308}
   MasterBanks:
   - {fileID: -4616638949593800799}
+  - {fileID: -3593839324088802969}
   StringsBanks:
   - {fileID: -7954152140154766131}
   cacheVersion: 132096
-  cacheTime: 639318017346724280
+  cacheTime: 639318157191763657
   SerializableEventsDict:
   - key: event:/Boss
     index: 0
@@ -226,6 +247,7 @@ MonoBehaviour:
     Data4: -1750487878
   Banks:
   - {fileID: -4616638949593800799}
+  - {fileID: -3593839324088802969}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
@@ -253,6 +275,7 @@ MonoBehaviour:
     Data4: -912883005
   Banks:
   - {fileID: -4616638949593800799}
+  - {fileID: -3593839324088802969}
   IsStream: 1
   Is3D: 0
   IsOneShot: 0
@@ -282,6 +305,7 @@ MonoBehaviour:
     Data4: -931452304
   Banks:
   - {fileID: -4616638949593800799}
+  - {fileID: -3593839324088802969}
   IsStream: 0
   Is3D: 0
   IsOneShot: 1
