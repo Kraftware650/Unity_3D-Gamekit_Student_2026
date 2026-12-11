@@ -121,7 +121,6 @@ public class AudioManager : MonoBehaviour
             if (activeEvent.eventName == eventName)
             {
                 activeEvent.eventInstance.setParameterByName(parameterName, value);
-
             }
         }
     }
