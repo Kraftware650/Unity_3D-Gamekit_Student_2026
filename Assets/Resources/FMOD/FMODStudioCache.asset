@@ -15,10 +15,10 @@ MonoBehaviour:
   Path: Assets/Resources/FMOD/Banks/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639325977920913214
+  lastModified: 639328454313204768
   FileSizes:
   - Name: 
-    Value: 1138
+    Value: 1262
   Exists: 1
 --- !u!114 &-7870439740688065160
 MonoBehaviour:
@@ -107,7 +107,7 @@ MonoBehaviour:
   Path: Assets/Resources/FMOD/Banks/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639325977920897906
+  lastModified: 639328454313154144
   FileSizes: []
   Exists: 1
 --- !u!114 &-3862405808532799531
@@ -240,6 +240,7 @@ MonoBehaviour:
   - {fileID: 4714910628034548107}
   - {fileID: 1748717081796981919}
   - {fileID: 2430919650732054069}
+  - {fileID: 5804057963963394786}
   EditorParameters:
   - {fileID: 8393487582814715308}
   MasterBanks:
@@ -247,7 +248,7 @@ MonoBehaviour:
   StringsBanks:
   - {fileID: -7954152140154766131}
   cacheVersion: 132096
-  cacheTime: 639325977920913214
+  cacheTime: 639328454313204768
   SerializableEventsDict:
   - key: event:/Boss
     index: 0
@@ -257,6 +258,8 @@ MonoBehaviour:
     index: 2
   - key: event:/Intro Area
     index: 3
+  - key: snapshot:/GameOver
+    index: 4
 --- !u!114 &1748717081796981919
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -343,7 +346,7 @@ MonoBehaviour:
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 0
+  Length: 7700
 --- !u!114 &4966334803975529644
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -388,6 +391,33 @@ MonoBehaviour:
   - Name: 
     Value: 776
   Exists: 1
+--- !u!114 &5804057963963394786
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: snapshot:/GameOver
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorEventRef
+  Path: snapshot:/GameOver
+  Guid:
+    Data1: 1625432469
+    Data2: 1149865248
+    Data3: -1751409768
+    Data4: 163304009
+  Banks:
+  - {fileID: -4616638949593800799}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 0
+  Parameters: []
+  MinDistance: 0
+  MaxDistance: 0
+  Length: 0
 --- !u!114 &6183023459381702789
 MonoBehaviour:
   m_ObjectHideFlags: 0

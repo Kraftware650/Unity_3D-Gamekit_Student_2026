@@ -90,4 +90,10 @@ public class AudioTrigger : MonoBehaviour
     {
         audioManager.CombatExit();
     }
+
+    public void PlayOneShot(string name)
+    {
+        audioManager.eventName = name;
+        audioManager.Play();
+    }
 }

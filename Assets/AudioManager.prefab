@@ -47,7 +47,6 @@ MonoBehaviour:
   eventName: First Area
   allowFadeOut: 0
   parameterName: 
-  parameterValue: 0
   audioEvents:
   - eventName: Zone1
     audioType: 0
@@ -77,7 +76,7 @@ MonoBehaviour:
         Data4: -2038762248
       Path: event:/Boss
   - eventName: Game Over
-    audioType: 0
+    audioType: 1
     eventReference:
       Guid:
         Data1: 237205044

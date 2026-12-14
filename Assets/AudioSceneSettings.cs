@@ -4,12 +4,19 @@ using FMODUnity;
 using FMOD.Studio;
 using UnityEngine.Events;
 
+[System.Serializable]
+public struct AudioSettingsStruct
+{
+    public string eventName;
+    public string parameterName;
+    public UnityEvent onSceneLoad;
+}
 public class AudioSceneSettings : MonoBehaviour
 {
     [SerializeField] private GameObject audioManagerPrefab;
     [Header("These settings determine what happens on a scene load")]
     [Header("Type 'Global' as an event name to change the value of a global parameter")]
-    [SerializeField] AudioTriggerStruct[] audioSceneSettings;
+    [SerializeField] AudioSettingsStruct[] audioSceneSettings;
     
     private static AudioManager audioManager;
 
@@ -22,11 +29,11 @@ public class AudioSceneSettings : MonoBehaviour
         GameObject audioManagerGO = GameObject.FindWithTag("AudioManager");
         audioManager = audioManagerGO.GetComponent<AudioManager>(); 
 
-        foreach (AudioTriggerStruct audioTrigger in audioSceneSettings)
+        foreach (AudioSettingsStruct audioSettings in audioSceneSettings)
         {
-            audioManager.eventName = audioTrigger.eventName;
-            audioManager.parameterName = audioTrigger.parameterName;
-            audioTrigger.onTriggerEnter.Invoke();
+            audioManager.eventName = audioSettings.eventName;
+            audioManager.parameterName = audioSettings.parameterName;
+            audioSettings.onSceneLoad.Invoke();
         }
             
     }
