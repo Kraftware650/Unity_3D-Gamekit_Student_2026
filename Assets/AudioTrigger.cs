@@ -96,4 +96,9 @@ public class AudioTrigger : MonoBehaviour
         audioManager.eventName = name;
         audioManager.Play();
     }
+
+    public void keyCollected(string key)
+    {
+        audioManager.KeyCollected(key);
+    }
 }

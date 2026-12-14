@@ -15727,14 +15727,38 @@ MonoBehaviour:
   - key: Key_02
     OnAdd:
       m_PersistentCalls:
-        m_Calls: []
+        m_Calls:
+        - m_Target: {fileID: 1755113767309555470}
+          m_TargetAssemblyTypeName: AudioTrigger, Assembly-CSharp
+          m_MethodName: keyCollected
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: SwampKey
+            m_BoolArgument: 0
+          m_CallState: 2
     OnRemove:
       m_PersistentCalls:
         m_Calls: []
   - key: Key_03
     OnAdd:
       m_PersistentCalls:
-        m_Calls: []
+        m_Calls:
+        - m_Target: {fileID: 1755113767309555470}
+          m_TargetAssemblyTypeName: AudioTrigger, Assembly-CSharp
+          m_MethodName: keyCollected
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: CliffKey
+            m_BoolArgument: 0
+          m_CallState: 2
     OnRemove:
       m_PersistentCalls:
         m_Calls: []

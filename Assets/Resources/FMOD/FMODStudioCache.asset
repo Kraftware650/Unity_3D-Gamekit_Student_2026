@@ -15,10 +15,10 @@ MonoBehaviour:
   Path: Assets/Resources/FMOD/Banks/Desktop/Master.strings.bank
   Name: Master.strings
   StudioPath: bank:/Master.strings
-  lastModified: 639328454313204768
+  lastModified: 639328558815948492
   FileSizes:
   - Name: 
-    Value: 1262
+    Value: 1298
   Exists: 1
 --- !u!114 &-7870439740688065160
 MonoBehaviour:
@@ -30,9 +30,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/Key Areas/Key Area
+  m_Name: parameter:/Key Areas/KeyArea
   m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
-  Name: Key Area
+  Name: KeyArea
   StudioPath: 
   Min: 0
   Max: 2
@@ -70,7 +70,8 @@ MonoBehaviour:
   IsStream: 1
   Is3D: 0
   IsOneShot: 1
-  Parameters: []
+  Parameters:
+  - {fileID: 3879105049564432434}
   MinDistance: 1
   MaxDistance: 20
   Length: 103384
@@ -92,6 +93,30 @@ MonoBehaviour:
   lastModified: 639304326780684308
   FileSizes: []
   Exists: 1
+--- !u!114 &-4920749933074701785
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/SwampKey
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: SwampKey
+  StudioPath: parameter:/SwampKey
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 2339842244
+    data2: 1282639016
+  Type: 1
+  IsGlobal: 1
+  Labels: []
+  Exists: 1
 --- !u!114 &-4616638949593800799
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -107,7 +132,7 @@ MonoBehaviour:
   Path: Assets/Resources/FMOD/Banks/Desktop/Master.bank
   Name: Master
   StudioPath: bank:/Master
-  lastModified: 639328454313154144
+  lastModified: 639328558815912958
   FileSizes: []
   Exists: 1
 --- !u!114 &-3862405808532799531
@@ -140,9 +165,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/Key Areas/Cliff Key
+  m_Name: parameter:/Key Areas/CliffKey
   m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
-  Name: Cliff Key
+  Name: CliffKey
   StudioPath: 
   Min: 0
   Max: 1
@@ -151,7 +176,7 @@ MonoBehaviour:
     data1: 4103546037
     data2: 499003795
   Type: 1
-  IsGlobal: 0
+  IsGlobal: 1
   Labels: []
   Exists: 1
 --- !u!114 &-2341552383165106712
@@ -243,12 +268,15 @@ MonoBehaviour:
   - {fileID: 5804057963963394786}
   EditorParameters:
   - {fileID: 8393487582814715308}
+  - {fileID: 8236318369827477145}
+  - {fileID: 8189373478256605032}
+  - {fileID: -4920749933074701785}
   MasterBanks:
   - {fileID: -4616638949593800799}
   StringsBanks:
   - {fileID: -7954152140154766131}
   cacheVersion: 132096
-  cacheTime: 639328454313204768
+  cacheTime: 639328558815948492
   SerializableEventsDict:
   - key: event:/Boss
     index: 0
@@ -320,6 +348,30 @@ MonoBehaviour:
   MinDistance: 1
   MaxDistance: 20
   Length: 63000
+--- !u!114 &3879105049564432434
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/Boss/BossStage
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: BossStage
+  StudioPath: 
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 615916030
+    data2: 3178462955
+  Type: 0
+  IsGlobal: 1
+  Labels: []
+  Exists: 1
 --- !u!114 &4714910628034548107
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -346,7 +398,7 @@ MonoBehaviour:
   Parameters: []
   MinDistance: 1
   MaxDistance: 20
-  Length: 7700
+  Length: 8000
 --- !u!114 &4966334803975529644
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -428,9 +480,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
-  m_Name: parameter:/Key Areas/Swamp Key
+  m_Name: parameter:/Key Areas/SwampKey
   m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
-  Name: Swamp Key
+  Name: SwampKey
   StudioPath: 
   Min: 0
   Max: 1
@@ -439,7 +491,7 @@ MonoBehaviour:
     data1: 2339842244
     data2: 1282639016
   Type: 1
-  IsGlobal: 0
+  IsGlobal: 1
   Labels: []
   Exists: 1
 --- !u!114 &7869892057090461371
@@ -481,6 +533,54 @@ MonoBehaviour:
   FileSizes:
   - Name: Desktop
     Value: 776
+  Exists: 1
+--- !u!114 &8189373478256605032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/CliffKey
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: CliffKey
+  StudioPath: parameter:/CliffKey
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 4103546037
+    data2: 499003795
+  Type: 1
+  IsGlobal: 1
+  Labels: []
+  Exists: 1
+--- !u!114 &8236318369827477145
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fecb8ef7f94ca804a8ab72049b86782e, type: 3}
+  m_Name: parameter:/BossStage
+  m_EditorClassIdentifier: FMODUnityEditor::FMODUnity.EditorParamRef
+  Name: BossStage
+  StudioPath: parameter:/BossStage
+  Min: 0
+  Max: 1
+  Default: 0
+  ID:
+    data1: 615916030
+    data2: 3178462955
+  Type: 0
+  IsGlobal: 1
+  Labels: []
   Exists: 1
 --- !u!114 &8393487582814715308
 MonoBehaviour:

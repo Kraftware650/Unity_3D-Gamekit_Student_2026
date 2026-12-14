@@ -1618,7 +1618,87 @@ PrefabInstance:
     - target: {fileID: 1525135982674047628, guid: bc2815c5bac175049a1af21051abba95,
         type: 3}
       propertyPath: audioSceneSettings.Array.data[0].eventName
-      value: Zone1
+      value: ZoneKeys
+      objectReference: {fileID: 0}
+    - target: {fileID: 1525135982674047628, guid: bc2815c5bac175049a1af21051abba95,
+        type: 3}
+      propertyPath: audioSceneSettings.Array.data[0].parameterName
+      value: KeyArea
+      objectReference: {fileID: 0}
+    - target: {fileID: 1525135982674047628, guid: bc2815c5bac175049a1af21051abba95,
+        type: 3}
+      propertyPath: audioSceneSettings.Array.data[0].onSceneLoad.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1525135982674047628, guid: bc2815c5bac175049a1af21051abba95,
+        type: 3}
+      propertyPath: audioSceneSettings.Array.data[0].onSceneLoad.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1525135982674047628, guid: bc2815c5bac175049a1af21051abba95,
+        type: 3}
+      propertyPath: audioSceneSettings.Array.data[0].onSceneLoad.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1525135982674047628, guid: bc2815c5bac175049a1af21051abba95,
+        type: 3}
+      propertyPath: audioSceneSettings.Array.data[0].onSceneLoad.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 209931707}
+    - target: {fileID: 1525135982674047628, guid: bc2815c5bac175049a1af21051abba95,
+        type: 3}
+      propertyPath: audioSceneSettings.Array.data[0].onSceneLoad.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 209931707}
+    - target: {fileID: 1525135982674047628, guid: bc2815c5bac175049a1af21051abba95,
+        type: 3}
+      propertyPath: audioSceneSettings.Array.data[0].onSceneLoad.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1525135982674047628, guid: bc2815c5bac175049a1af21051abba95,
+        type: 3}
+      propertyPath: audioSceneSettings.Array.data[0].onSceneLoad.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1525135982674047628, guid: bc2815c5bac175049a1af21051abba95,
+        type: 3}
+      propertyPath: audioSceneSettings.Array.data[0].onSceneLoad.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Play
+      objectReference: {fileID: 0}
+    - target: {fileID: 1525135982674047628, guid: bc2815c5bac175049a1af21051abba95,
+        type: 3}
+      propertyPath: audioSceneSettings.Array.data[0].onSceneLoad.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: SetParameterValue
+      objectReference: {fileID: 0}
+    - target: {fileID: 1525135982674047628, guid: bc2815c5bac175049a1af21051abba95,
+        type: 3}
+      propertyPath: audioSceneSettings.Array.data[0].onSceneLoad.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: AudioSceneSettings, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1525135982674047628, guid: bc2815c5bac175049a1af21051abba95,
+        type: 3}
+      propertyPath: audioSceneSettings.Array.data[0].onSceneLoad.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: AudioSceneSettings, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1525135982674047628, guid: bc2815c5bac175049a1af21051abba95,
+        type: 3}
+      propertyPath: audioSceneSettings.Array.data[0].onSceneLoad.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_FloatArgument
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1525135982674047628, guid: bc2815c5bac175049a1af21051abba95,
+        type: 3}
+      propertyPath: audioSceneSettings.Array.data[0].onSceneLoad.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_FloatArgument
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1525135982674047628, guid: bc2815c5bac175049a1af21051abba95,
+        type: 3}
+      propertyPath: audioSceneSettings.Array.data[0].onSceneLoad.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 1525135982674047628, guid: bc2815c5bac175049a1af21051abba95,
+        type: 3}
+      propertyPath: audioSceneSettings.Array.data[0].onSceneLoad.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 3641638609776559692, guid: bc2815c5bac175049a1af21051abba95,
         type: 3}
@@ -1680,6 +1760,18 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bc2815c5bac175049a1af21051abba95, type: 3}
+--- !u!114 &209931707 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1525135982674047628, guid: bc2815c5bac175049a1af21051abba95,
+    type: 3}
+  m_PrefabInstance: {fileID: 209931706}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 709a6492ac82d944cab3b03936a7ab35, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AudioSceneSettings
 --- !u!1001 &217355173
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1800,31 +1892,31 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4366251280262544, guid: 0a184feab9d4a3c47be093de5e9e2964, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -247.94711
+      value: -208.21452
       objectReference: {fileID: 0}
     - target: {fileID: 4366251280262544, guid: 0a184feab9d4a3c47be093de5e9e2964, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -181.17793
+      value: -398.45334
       objectReference: {fileID: 0}
     - target: {fileID: 4366251280262544, guid: 0a184feab9d4a3c47be093de5e9e2964, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -472.333
+      value: -153.88568
       objectReference: {fileID: 0}
     - target: {fileID: 4366251280262544, guid: 0a184feab9d4a3c47be093de5e9e2964, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.9999537
+      value: 0.68559694
       objectReference: {fileID: 0}
     - target: {fileID: 4366251280262544, guid: 0a184feab9d4a3c47be093de5e9e2964, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.00000011805525
+      value: 0.0000028608863
       objectReference: {fileID: 0}
     - target: {fileID: 4366251280262544, guid: 0a184feab9d4a3c47be093de5e9e2964, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.009623292
+      value: 0.7279813
       objectReference: {fileID: 0}
     - target: {fileID: 4366251280262544, guid: 0a184feab9d4a3c47be093de5e9e2964, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.000012267089
+      value: 0.0000026943203
       objectReference: {fileID: 0}
     - target: {fileID: 4621054560811826, guid: 0a184feab9d4a3c47be093de5e9e2964, type: 3}
       propertyPath: m_LocalScale.x
@@ -1890,13 +1982,13 @@ PrefabInstance:
     - target: {fileID: 20411076524769582, guid: 0a184feab9d4a3c47be093de5e9e2964,
         type: 3}
       propertyPath: far clip plane
-      value: 83595.95
+      value: 190633.02
       objectReference: {fileID: 0}
     - target: {fileID: 20411076524769582, guid: 0a184feab9d4a3c47be093de5e9e2964,
         type: 3}
       propertyPath: m_TargetTexture
       value: 
-      objectReference: {fileID: 2030401847}
+      objectReference: {fileID: 1571126680}
     - target: {fileID: 20411076524769582, guid: 0a184feab9d4a3c47be093de5e9e2964,
         type: 3}
       propertyPath: m_projectionMatrixMode
@@ -697248,6 +697340,43 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1389015887}
   m_PrefabAsset: {fileID: 0}
+--- !u!84 &1571126680
+RenderTexture:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_ImageContentsHash:
+    serializedVersion: 2
+    Hash: 00000000000000000000000000000000
+  m_IsAlphaChannelOptional: 0
+  serializedVersion: 6
+  m_Width: 390
+  m_Height: 390
+  m_AntiAliasing: 1
+  m_MipCount: -1
+  m_DepthStencilFormat: 90
+  m_ColorFormat: 4
+  m_MipMap: 0
+  m_GenerateMips: 1
+  m_SRGB: 1
+  m_UseDynamicScale: 0
+  m_UseDynamicScaleExplicit: 0
+  m_BindMS: 0
+  m_EnableCompatibleFormat: 1
+  m_EnableRandomWrite: 0
+  m_TextureSettings:
+    serializedVersion: 2
+    m_FilterMode: 1
+    m_Aniso: 1
+    m_MipBias: 0
+    m_WrapU: 1
+    m_WrapV: 1
+    m_WrapW: 1
+  m_Dimension: 2
+  m_VolumeDepth: 1
+  m_ShadowSamplingMode: 2
 --- !u!1 &1571462187
 GameObject:
   m_ObjectHideFlags: 0
@@ -706980,43 +707109,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 1125521456}
   m_PrefabAsset: {fileID: 0}
---- !u!84 &2030401847
-RenderTexture:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  m_ImageContentsHash:
-    serializedVersion: 2
-    Hash: 00000000000000000000000000000000
-  m_IsAlphaChannelOptional: 0
-  serializedVersion: 6
-  m_Width: 390
-  m_Height: 390
-  m_AntiAliasing: 1
-  m_MipCount: -1
-  m_DepthStencilFormat: 90
-  m_ColorFormat: 4
-  m_MipMap: 0
-  m_GenerateMips: 1
-  m_SRGB: 1
-  m_UseDynamicScale: 0
-  m_UseDynamicScaleExplicit: 0
-  m_BindMS: 0
-  m_EnableCompatibleFormat: 1
-  m_EnableRandomWrite: 0
-  m_TextureSettings:
-    serializedVersion: 2
-    m_FilterMode: 1
-    m_Aniso: 1
-    m_MipBias: 0
-    m_WrapU: 1
-    m_WrapV: 1
-    m_WrapW: 1
-  m_Dimension: 2
-  m_VolumeDepth: 1
-  m_ShadowSamplingMode: 2
 --- !u!1 &2034418527 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1991219941496362, guid: 9d620787554a948e3876fe7dbdba24e8,

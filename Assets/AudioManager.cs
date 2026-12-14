@@ -5,6 +5,7 @@ using FMODUnity;
 using FMOD.Studio;
 using NUnit.Framework;
 using System.Collections;
+using Gamekit3D;
 
 public enum AudioType
 {
@@ -40,7 +41,8 @@ public class AudioManager : MonoBehaviour
     private List<EventInstances> activeEvents = new List<EventInstances>(); //A list where all active events are added to keep track of them
     private int activeEventAmount = 0;
     private int enemiesTargetingPlayer = 0; //Keeps track of how many enemies are currently targeting the player
-
+    private float bossStage = 0;
+    
     public static AudioManager instance;
     
     void Awake() //Makes sure the audio manager persists between scenes
@@ -146,5 +148,31 @@ public class AudioManager : MonoBehaviour
     private IEnumerator CombatBuffer()
     {
         yield return new WaitForSeconds(combatBufferTime);
+    }
+
+    public void IncrementBossStage()
+    {
+        bossStage++;
+        RuntimeManager.StudioSystem.setParameterByName("BossStage", bossStage);
+    }
+
+    public void ResetBossStage()
+    {
+        bossStage = 0;
+        RuntimeManager.StudioSystem.setParameterByName("BossStage", bossStage);
+        
+        GameObject boss = GameObject.Find("Grenadier");
+        if (boss != null)
+        {
+            boss.GetComponent<Damageable>().ResetDamage();  
+        }
+    }
+
+    public void KeyCollected(string key)
+    {
+        foreach (EventInstances activeEvent in activeEvents)
+        {
+            RuntimeManager.StudioSystem.setParameterByName(key, 1);
+        }
     }
 }
